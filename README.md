@@ -36,7 +36,7 @@ no_indv_list = [4, 6, 8, 10]
 ```
 
 
-# can also be a single int, input as [int]  
+#### can also be a single int, input as [int]  
 
 
 ```bash
