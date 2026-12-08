@@ -88,29 +88,46 @@ Navigate to the script folder and execute the following commands:
 ```
 Please see the gwf documentation for detailed information on usage and even cooler utilities.
 
+
 ### The output of the pipeline
+
 By default:
-In the RESULTS folder three folders will be created called 1) “$no_replicates”_replicates, 2) CSV, 3) MEAN. 
-Within 1) “$no_replicates”_replicates folder the *.wier.fst output from Vcftools and the created  *FST.log will be placed. By default, the *.wier.fst output is deleted upon completion of the workflow. - If you wish to keep these, please change the clean_workflow parameter to “NO”, in the workflow. 
-Within 2) CSV folder the complied Fst estimates and metrics for each run at a set sample-size. There will be a .csv file for each sample-size used. The .csv contains the following headers and data: 
-Replicate_no, = a numeric value
-Weir_and_Cockerham_Fst, = The Wier Cockerham weighted mean Fst – directly from Vcftools.
-Mean_Negatives_Set_to_Zero, = A mean Fst where all negative values are excluded.
-Mean_Threshold_Exclusion, = A mean Fst where all Fst’s below 0 but above -0.10 is treated as a 0, and Fst values below -0.1 are excluded.
-no_sites , = number of sites in which genotypes were called for all samples. 
-no_monomorph = number of monomorphic sites cross the samples. 
+
+#### Output folders
+
+In the RESULTS folder three folders will be created called 1) “$no_replicates”_replicates, 2) CSV, 3) MEAN.
+
+#### 1) “$no_replicates”_replicates
+
+Within 1) “$no_replicates”_replicates folder the *.wier.fst output from Vcftools and the created  *FST.log will be placed. By default, the *.wier.fst output is deleted upon completion of the workflow. - If you wish to keep these, please change the clean_workflow parameter to “NO”, in the workflow.
+
+#### 2) CSV
+
+Within 2) CSV folder the complied Fst estimates and metrics for each run at a set sample-size. There will be a .csv file for each sample-size used. The .csv contains the following headers and data:
+
+- **Replicate_no,** = a numeric value
+- **Weir_and_Cockerham_Fst,** = The Wier Cockerham weighted mean Fst – directly from Vcftools.
+- **Mean_Negatives_Set_to_Zero,** = A mean Fst where all negative values are excluded.
+- **Mean_Threshold_Exclusion,** = A mean Fst where all Fst’s below 0 but above -0.10 is treated as a 0, and Fst values below -0.1 are excluded.
+- **no_sites ,** = number of sites in which genotypes were called for all samples.
+- **no_monomorph =** number of monomorphic sites cross the samples.
+
 The number of SNPs analyzed can be calculated = no_sites - no_monomorph
-Within 3) MEAN folder a .csv file containing means and metrics cross a sample-size for all sample-sizes used. I will contain the following headers and data: 
-no_of_indv, = number of individuals drawn
-Mean_Weir_and_Cockerham_Fst, = The mean weighted Wier Cockerham Fst 
-Min_Weir_and_Cockerham_Fst, = The minimum mean weigthed Wier Cockerham Fst
-Max_Weir_and_Cockerham_Fst, = The Maximum mean weigthed Wier Cockerham Fst         
-Mean_Mean_Negatives_Set_to_Zero, = The mean of all means when Negatives are set to zero
-Min_Mean_Negatives_Set_to_Zero, = The lowest mean when Negatives are set to zero
-Max_Mean_Negatives_Set_to_Zero, = The highest mean when Negatives are set to zero              
-Mean_Mean_Threshold_Exclusion, = The mean of all means when all Fst’s below 0 but above -0.10 is treated as a 0, and Fst values below -0.1 are excluded.
-Min_Mean_Threshold_Exclusion, = The lowest mean when all Fst’s below 0 but above -0.10 is treated as a 0, and Fst values below -0.1 are excluded.
-Max_Mean_Threshold_Exclusion, = The highest mean when all Fst’s below 0 but above -0.10 is treated as a 0, and Fst values below -0.1 are excluded.
+
+#### 3) MEAN
+
+Within 3) MEAN folder a .csv file containing means and metrics cross a sample-size for all sample-sizes used. I will contain the following headers and data:
+
+- **no_of_indv,** = number of individuals drawn
+- **Mean_Weir_and_Cockerham_Fst,** = The mean weighted Wier Cockerham Fst
+- **Min_Weir_and_Cockerham_Fst,** = The minimum mean weigthed Wier Cockerham Fst
+- **Max_Weir_and_Cockerham_Fst,** = The Maximum mean weigthed Wier Cockerham Fst
+- **Mean_Mean_Negatives_Set_to_Zero,** = The mean of all means when Negatives are set to zero
+- **Min_Mean_Negatives_Set_to_Zero,** = The lowest mean when Negatives are set to zero
+- **Max_Mean_Negatives_Set_to_Zero,** = The highest mean when Negatives are set to zero
+- **Mean_Mean_Threshold_Exclusion,** = The mean of all means when all Fst’s below 0 but above -0.10 is treated as a 0, and Fst values below -0.1 are excluded.
+- **Min_Mean_Threshold_Exclusion,** = The lowest mean when all Fst’s below 0 but above -0.10 is treated as a 0, and Fst values below -0.1 are excluded.
+- **Max_Mean_Threshold_Exclusion,** = The highest mean when all Fst’s below 0 but above -0.10 is treated as a 0, and Fst values below -0.1 are excluded.
 
 ### Steps in the Workflow
 #### Subset Creation
