@@ -239,18 +239,32 @@ Navigate to the script folder and execute the following commands:
 ```
 Please see the gwf documentation for detailed information on usage and even cooler utilities.
 
+
 ### The output of the pipeline
+
 By default:
-In the RESULTS folder two folders will be created called 1) FST, 2) CSV. 
-Within 1) FST folder the *.wier.fst output from Vcftools and the created *FST.log will be placed. By default, this folder is deleted upon completion of the workflow. - If you wish to keep these files, please change the clean_workflow parameter to “NO”, in the workflow. 
-Within 2) CSV folder the complied Fst estimates and metrics for each run at a set sample size. There will be a .csv file for each population pair and sample size used, as well as a compiled .csv. These files contain the following headers and data: 
-Replicate_no, = a numeric value
-Weir_and_Cockerham_Fst, = The Wier Cockerham weighted mean Fst – directly from Vcftools.
-Mean_Negatives_Set_to_Zero, = A mean Fst where all negative values are excluded.
-Mean_Threshold_Exclusion, = A mean Fst where all Fst’s below 0 but above -0.10 is treated as a 0, and Fst values below -0.1 are excluded.
-no_sites , = number of sites in which genotypes were called for all samples. 
-no_monomorph = number of monomorphic sites across the samples. 
+
+#### Output folders
+
+In the RESULTS folder two folders will be created called 1) FST, 2) CSV.
+
+#### 1) FST
+
+Within 1) FST folder the *.wier.fst output from Vcftools and the created *FST.log will be placed. By default, this folder is deleted upon completion of the workflow. - If you wish to keep these files, please change the clean_workflow parameter to “NO”, in the workflow.
+
+#### 2) CSV
+
+Within 2) CSV folder the complied Fst estimates and metrics for each run at a set sample size. There will be a .csv file for each population pair and sample size used, as well as a compiled .csv. These files contain the following headers and data:
+
+- **Replicate_no,** = a numeric value
+- **Weir_and_Cockerham_Fst,** = The Wier Cockerham weighted mean Fst – directly from Vcftools.
+- **Mean_Negatives_Set_to_Zero,** = A mean Fst where all negative values are excluded.
+- **Mean_Threshold_Exclusion,** = A mean Fst where all Fst’s below 0 but above -0.10 is treated as a 0, and Fst values below -0.1 are excluded.
+- **no_sites ,** = number of sites in which genotypes were called for all samples.
+- **no_monomorph =** number of monomorphic sites across the samples.
+
 The complied .csv will also contain a collum called no_of_indv, = number of individuals drawn.
+
 The number of SNPs analyzed can be calculated = no_sites - no_monomorph
 
 ### Steps in the Workflow
